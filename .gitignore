@@ -1,0 +1,29 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data files - obtain original dataset separately
+data/raw/
+data/processed/
+*.xlsx
+*.csv
+
+# Power BI temporary and backup files
+*.pbix.autorecover
+*.pbix.tmp
+*.bak
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
