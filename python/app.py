@@ -1,13 +1,11 @@
 
-import os
+from pathlib import Path
 from html import escape
-from urllib.parse import quote_plus
 
 import numpy as np
 import pandas as pd
 import plotly.express as px
 import streamlit as st
-from sqlalchemy import create_engine, text
 
 st.set_page_config(page_title="E-Commerce Sales & Profitability Analytics",
                    page_icon="📊", layout="wide")
@@ -48,40 +46,13 @@ hr {{ border-color:#D9DEE7; }}
 """, unsafe_allow_html=True)
 
 
-def db_url():
-    if "DATABASE_URL" in st.secrets:
-        return st.secrets["DATABASE_URL"]
-    if os.getenv("DATABASE_URL"):
-        return os.getenv("DATABASE_URL")
-    def setting(k, default=""):
-        return st.secrets.get(k, os.getenv(k, default))
-    user, password = setting("PGUSER", "postgres"), setting("PGPASSWORD", "")
-    host, port = setting("PGHOST", "localhost"), setting("PGPORT", "5432")
-    database = setting("PGDATABASE", "ecommerce_analytics")
-    return (f"postgresql+psycopg2://{quote_plus(str(user))}:"
-            f"{quote_plus(str(password))}@{host}:{port}/{database}")
+DATA_DIR = Path(__file__).resolve().parent / "data"
 
-
-@st.cache_resource
-def engine():
-    return create_engine(db_url(), pool_pre_ping=True)
-
-
-@st.cache_data(ttl=300, show_spinner="Loading PostgreSQL data...")
+@st.cache_data(show_spinner="Loading analytics data...")
 def load_raw():
-    queries = {
-        "fact": "SELECT * FROM public.vw_fact_sales",
-        "product": "SELECT * FROM public.vw_dim_product",
-        "customer": "SELECT * FROM public.vw_dim_customer",
-        "date": "SELECT * FROM public.vw_dim_date",
-        "country": "SELECT * FROM public.vw_dim_country",
-        "cost": """SELECT UPPER(BTRIM("StockCode")) AS product_key,
-                   assumed_unit_cost, "StandardDescription", assumption_basis,
-                   cost_model_version
-                   FROM public.product_cost_assumptions"""
-    }
-    with engine().connect() as conn:
-        return {k: pd.read_sql(text(q), conn) for k, q in queries.items()}
+    names = ("fact", "product", "customer", "date", "country", "cost")
+    return {name: pd.read_parquet(DATA_DIR / f"{name}.parquet", engine="pyarrow")
+            for name in names}
 
 
 def key(s):
@@ -521,13 +492,12 @@ def main():
     page=st.sidebar.radio("DASHBOARD PAGES",["Executive Overview","Product Performance",
         "Customer Analytics","Geographic Analytics","Profitability Analysis"])
     st.sidebar.divider()
-    st.sidebar.caption("Data source: PostgreSQL · UCI Online Retail")
+    st.sidebar.caption("Data source: UCI Online Retail · PostgreSQL export")
     try:
         d=prepare(load_raw())
     except Exception as e:
-        st.error("Unable to load the dashboard from PostgreSQL.")
-        st.markdown("Check that PostgreSQL is running, the `ecommerce_analytics` database "
-                    "exists, and all six required views/tables are present in the `public` schema.")
+        st.error("Unable to load the dashboard data.")
+        st.markdown("Check that all six Parquet files are present in the `data` folder next to `app.py`.")
         with st.expander("Technical details"):
             st.exception(e)
         st.stop()
