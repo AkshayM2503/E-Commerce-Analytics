@@ -28,3 +28,5 @@ desktop.ini
 # Editor
 .vscode/
 .streamlit/secrets.toml
+
+python/.streamlit/
