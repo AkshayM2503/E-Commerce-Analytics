@@ -1,12 +1,20 @@
 # E-Commerce Sales & Profitability Analytics
 
-An end-to-end data analytics project exploring sales performance, product trends, customer purchasing behaviour, geographic markets, and estimated product profitability using Python, PostgreSQL, and Power BI.
+[![Live Dashboard](https://img.shields.io/badge/Streamlit-Live%20Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://akshay-ecommerce-analytics.streamlit.app/)
+
+An end-to-end data analytics project exploring sales performance, product trends, customer purchasing behaviour, geographic markets, and estimated product profitability using Python, PostgreSQL, Power BI, and Streamlit.
+
+## Live Interactive Dashboard
+
+**[Launch the E-Commerce Analytics Dashboard](https://akshay-ecommerce-analytics.streamlit.app/)**
+
+The Streamlit application recreates the five analytical pages of the Power BI dashboard and is deployed on Streamlit Community Cloud. It uses six compressed Parquet datasets exported from PostgreSQL, totalling approximately 3.52 MB. The hosted application requires no external database connection or database credentials.
 
 ## Project Overview
 
 This project analyses the **UCI Online Retail dataset**, containing over 500,000 transaction records from a UK-based online retailer between December 2010 and December 2011.
 
-The objective is to transform raw transactional data into a structured analytical dataset, investigate key business questions, and develop an interactive Power BI dashboard that supports data-driven business decisions.
+The objective is to transform raw transactional data into a structured analytical dataset, investigate key business questions, and develop interactive Power BI and Streamlit dashboards that supports data-driven business decisions.
 
 The project follows an end-to-end analytics workflow, from data cleaning and validation to SQL analysis, data modelling, DAX calculations, and dashboard development.
 
@@ -22,15 +30,18 @@ The analysis focuses on five key areas:
 
 ## Technology Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Data cleaning, preprocessing, and validation |
-| Pandas & NumPy | Data manipulation and analysis |
-| PostgreSQL | Data storage, SQL analysis, and analytical views |
-| Power BI Desktop | Interactive dashboard development |
-| Power Query | Data transformation and preparation |
-| DAX | Measures, KPIs, and analytical calculations |
-| Git & GitHub | Version control and project documentation |
+| **Technology**   | **Purpose**                                      |
+| ---------------- | ------------------------------------------------ |
+| Python           | Data cleaning, preprocessing, and validation     |
+| Pandas & NumPy   | Data manipulation and analysis                   |
+| PostgreSQL       | Data storage, SQL analysis, and analytical views |
+| Power BI Desktop | Interactive dashboard development                |
+| Power Query      | Data transformation and preparation              |
+| DAX              | Measures, KPIs, and analytical calculations      |
+| Streamlit        | Interactive web dashboard and cloud deployment |
+| Plotly           | Interactive charts and visualisations |
+| Apache Parquet & PyArrow | Compressed analytical datasets and data loading |
+| Git & GitHub     | Version control and project documentation        |
 
 ## Dataset
 
@@ -45,18 +56,18 @@ The dataset contains transactions from a UK-based online retailer.
 
 ### Dataset Columns
 
-| Column | Description |
-|---|---|
-| InvoiceNo | Transaction invoice identifier |
-| StockCode | Product identifier |
-| Description | Product description |
-| Quantity | Number of units in the transaction |
-| InvoiceDate | Transaction date and time |
-| UnitPrice | Unit selling price |
-| CustomerID | Customer identifier |
-| Country | Country associated with the transaction |
+| **Column**  | **Description**                         |
+| ----------- | --------------------------------------- |
+| InvoiceNo   | Transaction invoice identifier          |
+| StockCode   | Product identifier                      |
+| Description | Product description                     |
+| Quantity    | Number of units in the transaction      |
+| InvoiceDate | Transaction date and time               |
+| UnitPrice   | Unit selling price                      |
+| CustomerID  | Customer identifier                     |
+| Country     | Country associated with the transaction |
 
-**Note:** The original dataset is not included in this repository. Refer to the UCI repository to obtain the source data.
+**Note:** The original dataset is not included in this repository. Refer to the UCI repository to obtain the source data. The derived Parquet snapshots required by the Streamlit dashboard are included.
 
 ## Project Workflow
 
@@ -76,23 +87,23 @@ Key operations:
 
 **Cleaning results:**
 
-| Metric | Result |
-|---|---:|
-| Original records | 541,909 |
-| Exact duplicate records removed | 5,268 |
-| Final records | 536,641 |
-| Missing Customer IDs | 135,037 |
-| Missing descriptions | 1,454 |
+| **Metric**                      | **Result** |
+| ------------------------------- | ---------- |
+| Original records                | 541,909    |
+| Exact duplicate records removed | 5,268      |
+| Final records                   | 536,641    |
+| Missing Customer IDs            | 135,037    |
+| Missing descriptions            | 1,454      |
 
 Transaction classification:
 
-| Transaction Type | Records |
-|---|---:|
-| Merchandise Sale | 524,877 |
-| Cancellation | 9,251 |
-| Negative Quantity - Review | 1,336 |
-| Zero-Priced Transaction | 1,174 |
-| Financial Adjustment | 3 |
+| **Transaction Type**       | **Records** |
+| -------------------------- | ----------- |
+| Merchandise Sale           | 524,877     |
+| Cancellation               | 9,251       |
+| Negative Quantity - Review | 1,336       |
+| Zero-Priced Transaction    | 1,174       |
+| Financial Adjustment       | 3           |
 
 The cleaned dataset was exported to CSV and loaded into PostgreSQL for further analysis.
 
@@ -153,7 +164,21 @@ Developed DAX measures for:
 
 Measures distinguish between all merchandise transactions and identifiable-customer metrics to avoid mixing customer-level and overall sales calculations.
 
-## Power BI Dashboard
+### 5. Streamlit Development & Deployment
+
+The Power BI dashboard was recreated in Streamlit using Python and Plotly. PostgreSQL analytical views and product cost assumptions were exported as Parquet snapshots using `python/export_data.py`. The standalone application loads these snapshots from `python/data/`, preserving the existing analytical calculations without requiring a live database.
+
+```mermaid
+flowchart LR
+    A[UCI Online Retail] --> B[Python cleaning]
+    B --> C[PostgreSQL analytical views]
+    C --> D[Power BI dashboard]
+    C --> E[Parquet snapshots]
+    E --> F[Streamlit application]
+    F --> G[Streamlit Community Cloud]
+```
+
+## Power BI & Streamlit Dashboards
 
 The interactive dashboard contains five analytical pages.
 
@@ -251,13 +276,13 @@ Estimates product-level profitability using illustrative cost assumptions.
 
 For the 20 selected products covered by the cost assumptions:
 
-| Metric | Result |
-|---|---:|
-| Covered Gross Sales | £1,208,029.94 |
-| Estimated COGS | £724,126.63 |
-| Estimated Gross Profit | £483,903.31 |
-| Estimated Gross Margin | 40.06% |
-| Gross Sales Covered | 11.36% |
+| **Metric**             | **Result**    |
+| ---------------------- | ------------- |
+| Covered Gross Sales    | £1,208,029.94 |
+| Estimated COGS         | £724,126.63   |
+| Estimated Gross Profit | £483,903.31   |
+| Estimated Gross Margin | 40.06%        |
+| Gross Sales Covered    | 11.36%        |
 
 Three cost scenarios were evaluated:
 
@@ -304,7 +329,7 @@ Consequently:
 
 ## Repository Structure
 
-```text
+```
 E-Commerce-Analytics/
 │
 ├── data/
@@ -312,7 +337,17 @@ E-Commerce-Analytics/
 │   └── processed/
 │
 ├── python/
-│   └── 04_clean_data.py
+│   ├── 04_clean_data.py
+│   ├── app.py
+│   ├── export_data.py
+│   ├── requirements.txt
+│   └── data/
+│       ├── fact.parquet
+│       ├── product.parquet
+│       ├── customer.parquet
+│       ├── date.parquet
+│       ├── country.parquet
+│       └── cost.parquet
 │
 ├── sql/
 │   ├── 01_data_validation.sql
@@ -332,17 +367,42 @@ E-Commerce-Analytics/
 │   ├── geographic_analysis.md
 │   └── business_findings.md
 │
-├── dashboard/
-│   ├── ecommerce_analytics.pbix
+├── powerbi/
+│   ├── e-commerce.pbix
 │   └── screenshots/
 │
-├── requirements.txt
-└── README.md
+├── .gitignore
+└── Readme.md
+
 ```
 
 *The structure above represents the intended repository organisation. File names and folders should be adjusted to match the final committed project.*
 
-## How to Run the Project
+## How to Run the Streamlit Dashboard
+
+The live dashboard is available at [Streamlit Community Cloud](https://akshay-ecommerce-analytics.streamlit.app/). To run it locally:
+
+```bash
+git clone https://github.com/AkshayM2503/E-Commerce-Analytics.git
+cd E-Commerce-Analytics
+python -m pip install -r python/requirements.txt
+streamlit run python/app.py
+```
+
+The six Parquet snapshots are included in the repository. No PostgreSQL server, raw Excel dataset or secrets file is required to run the Streamlit dashboard.
+
+### Cloud Deployment
+
+- Repository: `AkshayM2503/E-Commerce-Analytics`
+- Branch: `main`
+- Main file: `python/app.py`
+- Dependencies: `python/requirements.txt`
+- Data: `python/data/`
+- Secrets: not required
+
+To regenerate the snapshots from a local PostgreSQL database, configure local database credentials in `python/.streamlit/secrets.toml` and run `python export_data.py` from the `python` directory. The local credentials directory is excluded from Git.
+
+## How to Reproduce the Original Analytics Pipeline
 
 ### Prerequisites
 
@@ -353,42 +413,44 @@ E-Commerce-Analytics/
 
 ### 1. Clone the Repository
 
-```bash
-git clone https://github.com/YOUR_USERNAME/E-Commerce-Analytics.git
+```
+git clone https://github.com/AkshayM2503/E-Commerce-Analytics.git
 cd E-Commerce-Analytics
 ```
 
 ### 2. Install Python Dependencies
 
-```bash
-pip install -r requirements.txt
+```
+pip install -r python/requirements.txt
 ```
 
 ### 3. Obtain the Dataset
 
 Download the Online Retail dataset from the UCI Machine Learning Repository and place the Excel file in:
 
-```text
+```
 data/raw/Online Retail.xlsx
+
 ```
 
 ### 4. Run Data Cleaning
 
-```bash
+```
 python python/04_clean_data.py
 ```
 
 The processed dataset will be generated in:
 
-```text
+```
 data/processed/online_retail_stage1.csv
+
 ```
 
 ### 5. Load Data into PostgreSQL
 
 Create a PostgreSQL database named:
 
-```sql
+```
 CREATE DATABASE ecommerce_analytics;
 ```
 
@@ -398,8 +460,9 @@ Load the processed CSV into the staging table and execute the SQL scripts in seq
 
 Open:
 
-```text
-dashboard/ecommerce_analytics.pbix
+```
+powerbi/e-commerce.pbix
+
 ```
 
 Configure the PostgreSQL connection if necessary and refresh the data.
@@ -414,14 +477,14 @@ Potential extensions to the project include:
 - Return and refund reconciliation using more detailed transaction records.
 - Customer segmentation using RFM analysis.
 - Additional profitability analysis incorporating shipping and operating expenses.
-- Deployment of an interactive analytics application using Streamlit.
+- Automated regeneration of Parquet snapshots when new source data becomes available.
 
 ## Acknowledgements
 
 **Dataset:** UCI Machine Learning Repository – Online Retail
 
-Dataset reference:  
-https://archive.ics.uci.edu/dataset/352/online+retail
+Dataset reference:\
+[https://archive.ics.uci.edu/dataset/352/online+retail](https://archive.ics.uci.edu/dataset/352/online+retail)
 
 ## Author
 
@@ -429,9 +492,9 @@ https://archive.ics.uci.edu/dataset/352/online+retail
 
 MSc Computer Science | Data Analytics & Engineering
 
-GitHub: https://github.com/AkshayM2503
+GitHub: [https://github.com/AkshayM2503](https://github.com/AkshayM2503)
 
-Portfolio: https://www.akshaymurali.tech
+Portfolio: [https://www.akshaymurali.tech](https://www.akshaymurali.tech/)
 
 ---
 
