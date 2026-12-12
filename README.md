@@ -16,7 +16,6 @@
 An end-to-end analytics solution transforming historical retail transactions into actionable business insights across sales, products, customers, geographic markets, and estimated profitability.
 
 [![Live Dashboard](https://img.shields.io/badge/Launch_Live_Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://akshay-ecommerce-analytics.streamlit.app/)
-[![Portfolio](https://img.shields.io/badge/View_Portfolio-142B4A?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.akshaymurali.tech/)
 
 ---
 
