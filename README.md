@@ -18,16 +18,6 @@ An end-to-end analytics solution transforming historical retail transactions int
 [![Live Dashboard](https://img.shields.io/badge/Launch_Live_Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://akshay-ecommerce-analytics.streamlit.app/)
 
 ---
-
-<table>
-  <tr>
-    <td align="center"><h2>536K+</h2>Transactions Analysed</td>
-    <td align="center"><h2>£10.63M</h2>Gross Merchandise Sales</td>
-    <td align="center"><h2>65.58%</h2>Repeat Customer Rate</td>
-    <td align="center"><h2>5</h2>Analytical Dashboard Pages</td>
-  </tr>
-</table>
-
 </div>
 
 ---
